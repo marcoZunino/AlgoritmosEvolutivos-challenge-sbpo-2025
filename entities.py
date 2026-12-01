@@ -25,6 +25,7 @@ class Instance:
         self.experiments = []
         self.best_result = None
         self.greedy_result = None
+        self.greedy_exec_time = None
         
         try:
             self.read_stats()
@@ -141,7 +142,7 @@ class Experiment:
     
     checker = WaveOrderPicking()
 
-    def __init__(self, batch_name, instance, algorithm, run_id):
+    def __init__(self, batch_name, instance, algorithm, run_id=0):
         
         self.batch_name = batch_name
         self.instance = instance
@@ -151,7 +152,7 @@ class Experiment:
             **Experiment.default_parameters
         }
         
-        self.run_id =run_id
+        self.run_id = run_id
 
         self.feasibility = None
         self.objective_value = None
